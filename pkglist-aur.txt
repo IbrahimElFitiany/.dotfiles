@@ -1,0 +1,10 @@
+debtap
+google-chrome
+grub-customizer
+huiontablet
+postman-bin
+spotify
+tty-clock
+visual-studio-code-bin
+wlogout
+yay-bin
