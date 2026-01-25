@@ -1,0 +1,24 @@
+configuration {
+    modi:                       "drun,run,window,ssh";
+    show-icons:                 true;
+    icon-theme:                 "Papirus-Dark";
+    font:                       "Fira Sans SemiBold 12";
+    terminal:                   "kitty";      // change to your terminal
+    disable-history:            false;
+    sidebar-mode:               false;
+    fullscreen:                 false;
+    fake-transparency:          false;
+    dpi:                        -1;
+    threads:                    0;
+    scroll-method:              0;
+    window-format:              "{w}   {c}   {t}";
+    click-to-exit:              true;
+    location:                   0;
+    fixed-num-lines:            true;
+    kb-row-down:                "Down,Control+j";
+    kb-accept-entry:            "Return,KP_Enter";
+    kb-cancel:                  "Escape,Control+g,Control+bracketleft";
+}
+
+
+@import "~/.config/rofi/themes/nordish.rasi"
