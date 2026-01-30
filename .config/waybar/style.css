@@ -1,110 +1,85 @@
 * {
   min-height: 0;
-  min-width: 0;
   font-family: Lexend, "JetBrainsMono NFP", sans-serif;
   font-size: 15px;
   font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.66,-0.04,0.66,1.35);
 }
 
-window#waybar {
-  background-color: rgba(0, 0, 0, 0);
-  color: #c8d0ff;
+/* the actual bar like aka te body */
+#waybar {
+  background-color: transparent
+}
+
+
+/*the style of all of the modules the border , bg color , shadow etc*/
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#tray,
+#window,
+#mpris,
+#custom-power,
+#custom-notification,
+#workspaces
+{
+  background-color: rgba(15, 20, 26, 0.863);
+  color: #b9c1b3;
+  border-radius: 999px;
+  padding: 0px 10px;
+  margin: 5px 5px;
+}
+
+
+/*---------------------workspaces---------------- */
+
+#workspaces {
+  padding: 0px 4px;
+  font-size: 1px;
 }
 
 #workspaces button,
-#mode, #clock, #cpu, #memory, #temperature,
-#pulseaudio, #network, #battery, #backlight,
-#tray, #window, #mpris,
-#custom-power, #custom-spotify, #custom-notification {
-  background-color: rgba(15, 18, 40, 0.75);
-  color: #b8c5ff;
-  border: 1px solid rgba(80, 120, 255, 0.25);
-  border-radius: 100px;
-  padding: 0.35rem 0.75rem;
-  margin: 0.35rem 0.25rem;
-  box-shadow: 0 0 8px rgba(100, 140, 255, 0.15);
-}
-
-#workspaces button:hover,
-#clock:hover, #pulseaudio:hover, #cpu:hover, #memory:hover,
-#battery:hover, #custom-power:hover, #custom-spotify:hover {
-  background-color: rgba(60, 120, 255, 0.35);
-  color: #e8f0ff;
-  box-shadow: 0 0 12px rgba(100, 180, 255, 0.6);
-  border-color: #88bbff;
-}
-
-#workspaces button.focused,
 #workspaces button.active {
-  background-color: rgba(120, 80, 255, 0.5);
-  color: #ffffff;
-  border-color: #bb99ff;
-  box-shadow: 0 0 5px rgba(180, 120, 255, 0.7);
+  font-size: 1px;
+  margin: 5px 2px;
 }
 
-/* Urgent */
-#workspaces button.urgent {
-  background-color: #ff4466;
-  color: #ffffff;
-  animation: blink 1.2s ease-in-out infinite alternate;
+#workspaces button {
+  background: #6b7280;
+  color: #b9c1b3;
+  border-radius: 9999px;
+  padding: 0px 3px;
 }
 
-@keyframes blink {
-  to { opacity: 0.65; }
+#workspaces button.active {
+  background: #AA8B5C;
+  color: white;
+  padding: 0px 13px;
 }
 
-#clock {
-  color: #a8c8ff;
-}
-#cpu {
-  color: #88ddff;
+#workspaces button:hover {
+  background: rgb(206, 124, 124);
 }
 
-#memory {
-  color: #cc99ff;
+
+/*-----------mpris-config------------- */
+
+#mpris.playing {
+  color: #AA8B5C;
 }
-#temperature {
-  color: #ff99cc;
+
+#mpris.paused {
+  color: #868686;
 }
-#pulseaudio {
-  color: #88f0ff;
-}
+
+/* ---------------------------- */
+
 #pulseaudio.muted {
   color: #555577;
 }
 
-#mpris.playing {
-  color: #88bbff;
-}
-#mpris.paused {
-  color: #7777aa;
-}
 
 #custom-power {
-  color: #ff77aa;
-}
-#window {
-  color: #d8e0ff;
-}
-
-/* Thin glowing separator */
-#custom-sep {
-  color: rgba(100, 160, 255, 0.6);
-  padding: 0 0.6rem;
-  font-weight: 300;
-}
-
-/* Tooltip - matches the dark room + neon window glow */
-tooltip {
-  background-color: rgba(10, 12, 30, 0.95);
-  border: 1px solid rgba(100, 140, 255, 0.6);
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(100, 180, 255, 0.4);
-}
-
-/* Hide empty window title background */
-window#waybar.empty #window {
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
+  color: #AA8B5C;
 }

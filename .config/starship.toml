@@ -1,73 +1,87 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-
-[](magenta)\
+[](fg:start_0 bg:start_1)\
+[](fg:start_1 bg:start_2)\
+[](fg:start_2 bg:start_3)\
+[](fg:start_3 bg:start_3)\
 $os\
-
 $username\
-[](bg:amethyst fg:magenta)\
+[](bg:directory fg:start_3)\
+
 
 $directory\
-[](fg:amethyst bg:cyan)\
+[](fg:directory bg:git_branch)\
+
 
 $git_branch\
-
 $git_status\
+[](fg:git_branch bg:language)\
 
-[](fg:cyan bg:blue)\
+
 $c\
 $cpp\
-$rust\
-$golang\
+$dotnet\
+$ts\
 $nodejs\
-$php\
 $java\
-$kotlin\
-$haskell\
 $python\
+$dart\
+$elixir\
+$golang\
+$haskell\
+$rust\
+$scala\
+[](fg:language bg:docker)\
 
-[](fg:blue bg:background_secondary)\
 $docker_context\
-$conda\
-$pixi\
-[](fg:background_secondary bg:background_primary)\
+[](fg:docker bg:time)\
+
 $time\
-[ ](fg:background_primary)\
-$line_break$character"""
+[](fg:time bg:time2)\
+[](fg:time2 bg:time3)\
+[ ](fg:time3)\
+"""
+add_newline = true
+command_timeout = 2000
 
-palette = 'gruvbox_dark'
+palette = 'custom'
 
-[palettes.gruvbox_dark]
-foreground = '#ffffff'          # pure white for maximum readability
-background_primary = '#1f1b2e'  # darker indigo for stronger contrast
-background_secondary = '#3a3570' # deeper muted purple for sections
-blue = '#5690ff'                # brighter, more vivid electric blue
-cyan = '#4fd4d4'                # more vibrant cyan
-teal = '#55c2a3'                # stronger teal for visibility
-magenta = '#d17aff'             # brighter magenta/purple
-lavender = '#caa6ff'            # punchier lavender
-pink = '#ff6f91'                # stronger, readable pink
-amethyst = '#a67cff'            # more vivid violet
+[palettes.custom]
+
+start_0 = '#D1DA95'
+start_1 = '#BBC863'
+start_2 = '#658C58'
+start_3 = '#31694E'
+directory = '#DE802B'
+git_branch = '#7f4f24'
+language = '#414833'
+docker = '#656d4a'
+time = '#628141'
+time2 = '#7CA352'
+time3 = '#90B46A'
+
+
+[username]
+show_always = true
+style_user = "bg:start_3"
+format = '[ $user ]($style)'
+disabled = false
+
 
 [os]
 disabled = false
-style = "bg:magenta fg:foreground"
+style = "bg:start_3"
 
 [os.symbols]
 Arch = "󰣇"
 
 
-[username]
-show_always = true
-style_user = "bg:magenta fg:foreground"
-style_root = "bg:magenta fg:foreground"
-format = '[ $user ]($style)'
 
 [directory]
-style = "fg:foreground bg:amethyst"
+style = "bg:directory"
 format = "[ $path ]($style)"
-truncation_length = 3
+truncation_length = 2
 truncation_symbol = "…/"
 
 [directory.substitutions]
@@ -75,95 +89,98 @@ truncation_symbol = "…/"
 "Downloads" = " "
 "Music" = "󰝚 "
 "Pictures" = " "
-"Developer" = "󰲋 "
+"/mnt/main-disk/TheUnknown/Programming" = "󰲋 "
+
+
 
 [git_branch]
 symbol = ""
-style = "bg:cyan"
-format = '[[ $symbol $branch ](fg:foreground bg:cyan)]($style)'
+style = "bg:git_branch"
+format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:cyan"
-format = '[[($all_status$ahead_behind )](fg:foreground bg:cyan)]($style)'
+style = "bg:git_branch"
+format = '[$all_status$ahead_behind ]($style)'
 
-[nodejs]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+
 
 [c]
 symbol = " "
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+style = "bg:language"
+format = '[ $symbol]($style)'
+
+[dotnet]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
 
 [cpp]
 symbol = " "
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+
+[golang]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[java]
+symbol = "󰬷 "
+style = "bg:language"
+format = '[ $symbol]($style)'
 
 [rust]
 symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+style = "bg:language"
+format = '[ $symbol ]($style)'
 
-[golang]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+[scala]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
 
-[php]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+[dart]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+detect_files = ["pubspec.yaml"]
 
-[java]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
-
-[haskell]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( $version) ](fg:foreground bg:blue)]($style)'
+[nodejs]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
 
 [python]
-symbol = ""
-style = "bg:blue"
-format = '[[ $symbol( {version} ) ](fg:foreground bg:blue)]($style)'
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
 
 
 [docker_context]
-symbol = ""
-style = "bg:background_secondary"
-format = '[[ $symbol( $context) ](fg:#83a598 bg:background_secondary)]($style)'
+symbol = " "
+style = "bg:docker"
+format = '[ $symbol $context ]($style)'
 
-[conda]
-style = "bg:background_secondary"
-format = '[[ $symbol( $environment) ](fg:#83a598 bg:background_secondary)]($style)'
 
-[pixi]
-style = "bg:background_secondary"
-format = '[[ $symbol( $version)( $environment) ](fg:foreground bg:background_secondary)]($style)'
+
+
+
+
 
 [time]
 disabled = false
-time_format = "%I:%M %p"
-style = "bg:background_primary"
-format = '[[  $time ](fg:foreground bg:background_primary)]($style)'
-
-[line_break]
-disabled = true
-
-[character]
-disabled = true
-success_symbol = '[](bold fg:teal)'
-error_symbol = '[](bold fg:pink)'
-vimcmd_symbol = '[](bold fg:teal)'
-vimcmd_replace_one_symbol = '[](bold fg:lavender)'
-vimcmd_replace_symbol = '[](bold fg:lavender)'
-vimcmd_visual_symbol = '[](bold fg:amethyst)'
+time_format = "%R"
+style = "bg:time"
+format = '[  $time ]($style)'
