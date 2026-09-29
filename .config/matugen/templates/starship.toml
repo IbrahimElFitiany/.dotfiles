@@ -1,0 +1,174 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = 'matugen'
+add_newline = true
+command_timeout = 2000
+
+format = """
+[](fg:start_0 bg:start_1)\
+[](fg:start_1 bg:start_2)\
+[](fg:start_2 bg:start_3)\
+[](fg:start_3 bg:start_3)\
+$os\
+$username\
+[](bg:directory fg:start_3)\
+
+
+$directory\
+[](fg:directory bg:git_branch)\
+
+
+$git_branch\
+$git_status\
+[](fg:git_branch bg:language)\
+
+
+$c\
+$cpp\
+$dotnet\
+$ts\
+$nodejs\
+$java\
+$python\
+$dart\
+$elixir\
+$golang\
+$haskell\
+$rust\
+$scala\
+[](fg:language bg:docker)\
+
+$docker_context\
+[](fg:docker bg:time)\
+
+$time\
+[](fg:time bg:time2)\
+[](fg:time2 bg:time3)\
+[ ](fg:time3)\
+"""
+
+[username]
+show_always = true
+style_user = "bg:start_3"
+format = '[ $user ]($style)'
+disabled = false
+
+[os]
+disabled = false
+style = "bg:start_3"
+
+[os.symbols]
+Arch = "󰣇"
+Fedora = ""
+
+[directory]
+style = "bg:directory"
+format = "[ $path ]($style)"
+truncation_length = 2
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"/mnt/main-disk/TheUnknown/Programming" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:git_branch"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:git_branch"
+format = '[$all_status$ahead_behind ]($style)'
+disabled = false
+ignore_submodules = true
+
+[c]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol]($style)'
+
+[dotnet]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[java]
+symbol = "󰬷 "
+style = "bg:language"
+format = '[ $symbol]($style)'
+
+[rust]
+symbol = ""
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[dart]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+detect_files = ["pubspec.yaml"]
+
+[nodejs]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[python]
+symbol = " "
+style = "bg:language"
+format = '[ $symbol ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:docker"
+format = '[ $symbol $context ]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:time"
+format = '[  $time ]($style)'
+
+# Must be at the VERY BOTTOM so TOML doesn't wrap top-level settings into this dictionary
+[palettes.matugen]
+start_0 = "{{colors.primary.default.hex}}"
+start_1 = "{{colors.secondary.default.hex}}"
+start_2 = "{{colors.tertiary.default.hex}}"
+start_3 = "{{colors.surface_container_highest.default.hex}}"
+
+directory = "{{colors.primary_container.default.hex}}"
+git_branch = "{{colors.secondary_container.default.hex}}"
+language = "{{colors.surface_container_high.default.hex}}"
+docker = "{{colors.surface_container_highest.default.hex}}"
+
+time = "{{colors.tertiary_container.default.hex}}"
+time2 = "{{colors.secondary.default.hex}}"
+time3 = "{{colors.primary.default.hex}}"

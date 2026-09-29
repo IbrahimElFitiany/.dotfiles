@@ -1,5 +1,9 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+palette = 'matugen'
+add_newline = true
+command_timeout = 2000
+
 format = """
 [](fg:start_0 bg:start_1)\
 [](fg:start_1 bg:start_2)\
@@ -42,25 +46,6 @@ $time\
 [](fg:time2 bg:time3)\
 [ ](fg:time3)\
 """
-add_newline = true
-command_timeout = 2000
-
-palette = 'custom'
-
-[palettes.custom]
-
-start_0 = '#D1DA95'
-start_1 = '#BBC863'
-start_2 = '#658C58'
-start_3 = '#31694E'
-directory = '#DE802B'
-git_branch = '#7f4f24'
-language = '#414833'
-docker = '#656d4a'
-time = '#628141'
-time2 = '#7CA352'
-time3 = '#90B46A'
-
 
 [username]
 show_always = true
@@ -68,15 +53,13 @@ style_user = "bg:start_3"
 format = '[ $user ]($style)'
 disabled = false
 
-
 [os]
 disabled = false
 style = "bg:start_3"
 
 [os.symbols]
 Arch = "󰣇"
-
-
+Fedora = ""
 
 [directory]
 style = "bg:directory"
@@ -91,8 +74,6 @@ truncation_symbol = "…/"
 "Pictures" = " "
 "/mnt/main-disk/TheUnknown/Programming" = "󰲋 "
 
-
-
 [git_branch]
 symbol = ""
 style = "bg:git_branch"
@@ -101,8 +82,8 @@ format = '[ $symbol $branch ]($style)'
 [git_status]
 style = "bg:git_branch"
 format = '[$all_status$ahead_behind ]($style)'
-
-
+disabled = false
+ignore_submodules = true
 
 [c]
 symbol = " "
@@ -123,7 +104,6 @@ format = '[ $symbol ]($style)'
 symbol = " "
 style = "bg:language"
 format = '[ $symbol ]($style)'
-
 
 [golang]
 symbol = " "
@@ -166,21 +146,29 @@ symbol = " "
 style = "bg:language"
 format = '[ $symbol ]($style)'
 
-
-
 [docker_context]
 symbol = " "
 style = "bg:docker"
 format = '[ $symbol $context ]($style)'
-
-
-
-
-
-
 
 [time]
 disabled = false
 time_format = "%R"
 style = "bg:time"
 format = '[  $time ]($style)'
+
+# Must be at the VERY BOTTOM so TOML doesn't wrap top-level settings into this dictionary
+[palettes.matugen]
+start_0 = "#f9ba72"
+start_1 = "#e0c1a3"
+start_2 = "#bdcd9d"
+start_3 = "#3b332c"
+
+directory = "#663d00"
+git_branch = "#58432b"
+language = "#302921"
+docker = "#3b332c"
+
+time = "#3e4b26"
+time2 = "#e0c1a3"
+time3 = "#f9ba72"

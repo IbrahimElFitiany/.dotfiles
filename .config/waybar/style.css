@@ -1,18 +1,25 @@
+@import url("colors-matugen.css");
+
+/* ---- Tune the look here: change only these lines ---- */
+@define-color accent        @primary;     /* active workspace, playing media */
+@define-color accent-hover  @tertiary;    /* workspace hover */
+@define-color danger        @error;       /* power button */
+@define-color pill-bg       @surface;     /* module background */
+@define-color pill-fg       @on_surface;  /* text / icons */
+/* ---------------------------------------------------- */
+
 * {
   min-height: 0;
   font-family: Lexend, "JetBrainsMono NFP", sans-serif;
   font-size: 15px;
   font-weight: 600;
-  transition: all 0.2s cubic-bezier(0.66,-0.04,0.66,1.35);
+  transition: all 0.2s cubic-bezier(0.66, -0.04, 0.66, 1.35);
 }
 
-/* the actual bar like aka te body */
 #waybar {
-  background-color: transparent
+  background-color: transparent;
 }
 
-
-/*the style of all of the modules the border , bg color , shadow etc*/
 #clock,
 #cpu,
 #memory,
@@ -22,15 +29,13 @@
 #mpris,
 #custom-power,
 #custom-notification,
-#workspaces
-{
-  background-color: rgba(15, 20, 26, 0.863);
-  color: #b9c1b3;
+#workspaces {
+  background-color: alpha(@pill-bg, 0.86);
+  color: @pill-fg;
   border-radius: 999px;
   padding: 0px 10px;
   margin: 5px 5px;
 }
-
 
 /*---------------------workspaces---------------- */
 
@@ -46,40 +51,38 @@
 }
 
 #workspaces button {
-  background: #6b7280;
-  color: #b9c1b3;
+  background: alpha(@pill-fg, 0.3);
+  color: @pill-fg;
   border-radius: 9999px;
   padding: 0px 3px;
 }
 
 #workspaces button.active {
-  background: #AA8B5C;
-  color: white;
+  background: @accent;
+  color: @pill-bg;
   padding: 0px 13px;
 }
 
 #workspaces button:hover {
-  background: rgb(206, 124, 124);
+  background: @accent-hover;
 }
-
 
 /*-----------mpris-config------------- */
 
 #mpris.playing {
-  color: #AA8B5C;
+  color: @accent;
 }
 
 #mpris.paused {
-  color: #868686;
+  color: alpha(@pill-fg, 0.5);
 }
 
 /* ---------------------------- */
 
 #pulseaudio.muted {
-  color: #555577;
+  color: alpha(@pill-fg, 0.4);
 }
 
-
 #custom-power {
-  color: #AA8B5C;
+  color: @danger;
 }
