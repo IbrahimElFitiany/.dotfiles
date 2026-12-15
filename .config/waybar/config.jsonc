@@ -16,11 +16,6 @@
     "hyprland/window"
   ],
 
-  "hyprland/window": {
-    "max-length": 25
-    //"icon": true,
-    //"icon-size": 18
-  },
 
   "hyprland/workspaces": {
     "on-click": "activate",
@@ -30,6 +25,12 @@
     "active-only": false
   },
 
+  "hyprland/window": {
+    "max-length": 25
+    //"icon": true,
+    //"icon-size": 18
+  },
+
   //--------------(middle part)---------------------
 
   "modules-center": [
@@ -37,18 +38,21 @@
   ],
 
   "mpris": {
-    "player": "spotify",
+    "ignored-players": ["firefox"],
+    "player-icons": {
+      "default": "",
+      "spotify": "",
+      "firefox": "🌐",
+      "mpv": "🎬"
+    },
     "dynamic-order": ["artist", "title"],
     "format": "{player_icon} {dynamic}",
     "format-paused": "{status_icon} <i>{dynamic}</i>",
     "status-icons": {
       "paused": ""
     },
-    "player-icons": {
-      "default": ""
-    },
     "max-length": 30,
-    "tooltip":false
+    "tooltip": false
   },
   
   //---------------(right part)--------------

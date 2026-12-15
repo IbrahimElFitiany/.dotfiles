@@ -2,24 +2,30 @@
 
 WALLPAPER="$1"
 
-# Check if an image path was provided
 if [ -z "$WALLPAPER" ]; then
     echo "Usage: ./changeTheme.sh /path/to/image.jpg"
     exit 1
 fi
 
-# 1. Start daemon only if it isn't running already
-if ! pgrep -x "awww-daemon" > /dev/null; then
-    awww-daemon &
+WALLPAPER="$(realpath "$WALLPAPER")"
+
+# 1. Persist wallpaper for reboots (hyprpaper 0.8+ config format)
+cat <<EOF > ~/.config/hypr/hyprpaper.conf
+wallpaper {
+    monitor =
+    path = $WALLPAPER
+    fit_mode = cover
+}
+splash = false
+EOF
+
+# 2. Apply now
+if ! pgrep -x "hyprpaper" > /dev/null; then
+    hyprpaper &
     sleep 0.5
+else
+    hyprctl hyprpaper wallpaper ",$WALLPAPER"
 fi
 
-# 2. Transition wallpaper smoothly
-awww img "$WALLPAPER" \
-    --transition-type outer \
-    --transition-pos top-right \
-    --transition-step 90 \
-    --transition-fps 60
-
-# 3. Generate colors from the wallpaper with Matugen (forces dark mode)
-matugen image "$WALLPAPER" -m dark
+# 3. Generate colors with Matugen
+matugen image "$WALLPAPER" -m dark 
