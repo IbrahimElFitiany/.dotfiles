@@ -1,0 +1,4 @@
+## System Services & Hardware Tweaks
+- **NVIDIA Idle Power Fix (Hyprland/Wayland):**
+  `sudo systemctl enable --now nvidia-persistenced`
+  *(Prevents GPU from getting stuck in P0; drops idle to P8)*
